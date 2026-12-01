@@ -1078,6 +1078,10 @@ html.theme-transition * {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes dock-bubble-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
 
 @media (min-width: 768px) {
   .site-nav { display: flex; }
@@ -1207,8 +1211,64 @@ html.theme-transition * {
     transform: translateX(-50%);
     backdrop-filter: blur(20px) saturate(1.4);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    /* Long-press scrub: geser horizontal ditangkap pointer, scroll vertikal tetap jalan. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    cursor: grab;
   }
+  .mobile-dock[data-scrubbing="true"] { cursor: grabbing; }
+  /* Indikator pill glass yang bergeser di belakang item aktif / gelembung. */
+  .mobile-dock__indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    z-index: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-solid) 18%, transparent), color-mix(in srgb, var(--accent-2-solid) 16%, transparent));
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 0 24px var(--glow-blue);
+    pointer-events: none;
+    transition: left 200ms var(--ease), width 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .mobile-dock[data-scrubbing="true"] .mobile-dock__indicator {
+    transform: scale(1.05);
+    transition: none;
+  }
+  /* Gelembung glass melayang di atas dock saat mode geser aktif. */
+  .mobile-dock__float-bubble {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    z-index: 2;
+    min-height: 44px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-pill);
+    background: var(--glass-elevated);
+    box-shadow:
+      0 12px 32px var(--glass-shadow),
+      0 0 28px var(--glow-blue),
+      inset 0 1px 0 var(--glass-highlight);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+    backdrop-filter: blur(18px) saturate(1.45);
+    -webkit-backdrop-filter: blur(18px) saturate(1.45);
+    animation: dock-bubble-pop 200ms var(--ease) both;
+  }
+  .mobile-dock__float-bubble svg { width: 18px; height: 18px; color: var(--accent-text); }
   .mobile-dock a {
+    position: relative;
+    z-index: 1;
     min-width: 0;
     min-height: 48px;
     padding: 3px 2px;
@@ -1225,7 +1285,8 @@ html.theme-transition * {
   }
   .mobile-dock a svg { width: 18px; height: 18px; }
   .mobile-dock a[aria-current="location"] {
-    background: color-mix(in srgb, var(--accent-solid) 11%, transparent);
+    /* Pill-nya sudah disediakan .mobile-dock__indicator; di sini cukup warna teks. */
+    background: transparent;
     color: var(--accent-text);
   }
   .back-to-top { right: 14px; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 22px); }
@@ -1303,6 +1364,7 @@ html.theme-transition * {
   .hero::before,
   .hero::after,
   .hero__stage::after,
+  .mobile-dock__float-bubble,
   .typing-text__cursor { animation: none; }
   .hero__badge,
   .hero__copy h1,
@@ -1320,6 +1382,7 @@ html.theme-transition * {
   .motion-reveal,
   .motion-reveal-item,
   .section-title__line,
+  .mobile-dock__indicator,
   .back-to-top {
     animation: none !important;
     transition: none !important;
