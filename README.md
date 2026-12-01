@@ -1,6 +1,6 @@
 # Jedannn
 
-Portofolio satu halaman untuk Jedannn. Desktop landscape lebar penuh, tetap nyaman di ponsel. Aksen biru-ungu, grid halus, heading Space Grotesk, label JetBrains Mono.
+Portofolio satu halaman untuk Jedannn dengan sistem desain Liquid Glass: midnight blue, electric blue, violet, dan cyan, permukaan kaca translucent dengan blur, highlight, dan depth yang terukur. Desktop landscape lebar penuh, tetap nyaman di ponsel. Heading Space Grotesk, label JetBrains Mono.
 
 Runtime preview dan deploy workspace ini memakai TanStack Start (React 19, Tailwind CSS v4, Vite). Perilaku tema mengikuti kontrak yang sama dengan `next-themes`: `storageKey` `jedannn-theme`, default `system`.
 
@@ -18,8 +18,10 @@ Pemeriksaan:
 ```bash
 npm run typecheck
 npm run lint
-npm run build
+npm run build:dev
 ```
+
+> Jangan pakai `npm run build` untuk pemeriksaan visual: script itu juga menjalankan `db:migrate`. Pakai `build:dev` (vite build saja).
 
 ## Mengganti konten
 

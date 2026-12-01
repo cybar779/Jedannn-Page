@@ -7,9 +7,9 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 const whatsapp =
   site.contact.links.find((link) => link.label === "WhatsApp") ??
   site.services.find((service) => service.title === "WhatsApp");
-const otherContacts = site.contact.links.filter(
-  (link) => link.label !== "WhatsApp" && link.label !== "GitHub",
-);
+/* GitHub tidak ada di site.contact.links (ditangani terpisah via site.socials),
+   jadi perbandingan itu redundan dan ditolak tsc (TS2367, sudah ada sebelum redesign). */
+const otherContacts = site.contact.links.filter((link) => link.label !== "WhatsApp");
 const whatsappService = site.services.find((service) => service.title === "WhatsApp");
 const github = site.socials.find((social) => social.type === "github");
 const digitalServices = site.services.find((service) => service.soon);

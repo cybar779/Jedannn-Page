@@ -39,7 +39,8 @@ export function Hero() {
         </div>
 
         <div className="hero__copy">
-          <p className="hero__badge">{site.hero.badge || site.hero.eyebrow}</p>
+          <p className="hero__eyebrow">{site.hero.eyebrow}</p>
+          <p className="hero__badge">{site.hero.badge}</p>
           <h1 id="hero-title">
             <span className="hero__name">
               {site.name}
