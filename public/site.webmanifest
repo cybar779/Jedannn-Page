@@ -1,0 +1,23 @@
+{
+  "name": "Jedannn",
+  "short_name": "Jedannn",
+  "description": "Temukan tautan, project, dan layanan dari Jedannn.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12141c",
+  "theme_color": "#12141c",
+  "icons": [
+    {
+      "src": "/avatar.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/avatar-maskable.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

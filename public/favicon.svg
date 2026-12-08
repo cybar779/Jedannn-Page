@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jedannn">
+  <rect width="64" height="64" rx="15" fill="#5b4bff"/>
+  <rect x="19" y="18" width="9.5" height="37" rx="4.75" fill="#ffffff"/>
+  <rect x="35" y="30" width="9.5" height="25" rx="4.75" fill="#ffffff"/>
+  <circle cx="39.75" cy="17.5" r="5.5" fill="#3de0b5"/>
+</svg>
